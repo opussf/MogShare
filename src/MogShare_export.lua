@@ -80,7 +80,7 @@ function ExportJSON()
 			if not mogStruct.archived then
 
 				mogStructOut = {}
-				mogStructOut[#mogStructOut+1] = string.format("\t\"lastScan\": %i", mogStruct.lastScan)
+				mogStructOut[#mogStructOut+1] = string.format("\t\"lastScan\":%i", mogStruct.lastScan)
 				mogStructOut[#mogStructOut+1] = string.format("\t\"name\": \"%s\"", mogStruct.name or "")
 
 				mogClassList = {}
@@ -98,7 +98,7 @@ function ExportJSON()
 
 				mogELOData = {}
 				for key, val in sorted_pairs( mogStruct.eloData or {} ) do
-					mogELOData[#mogELOData+1] = "\t\t\""..key.."\": \""..val.."\""
+					mogELOData[#mogELOData+1] = "\t\t\""..key.."\":" ..val
 				end
 				mogStructOut[#mogStructOut+1] = "\t\"eloData\": {\n"..table.concat( mogELOData, ",\n" ).."}"
 
@@ -117,50 +117,6 @@ function ExportJSON()
 	strOut = strOut .. "}}"
 	return strOut
 end
---[[
-function ExportJSON()
-	strOut = "{\"restedToons\": {\n"
-	strOut = strOut .. "\t\"resting\": \""..restingRate[1].."\",\n"
-	strOut = strOut .. "\t\"notresting\": \""..restingRate[0].."\",\n"
-	strOut = strOut .. "\t\"maxLevel\": "..Rested_misc.maxLevel..",\n"
-	strOut = strOut .. "\t\"maxiLvl\": "..Rested_misc.maxiLvl..",\n"
-	strOut = strOut .. "\t\"chars\": [\n"
-
-	outTable = {}
-	for realm, chars in sorted_pairs(Rested_restedState) do
-		for name, c in sorted_pairs(chars) do
-			if not c.ignore or c.ignore < os.time() then
-				charStruct = MakeCharTable( realm, name, c )
-				charOut = {}
-				for k,v in sorted_pairs(charStruct) do
-					if type(v) == "number" then
-						table.insert(charOut, string.format('"%s":%s', EscapeStr(k), v))
-					else
-						table.insert(charOut, string.format('"%s":"%s"', EscapeStr(k), EscapeStr(v)))
-					end
-				end
-				charLine = '\t\t{'..table.concat( charOut, ", " )..'}'
-				table.insert(outTable, charLine)
-			end
-		end
-	end
-	strOut = strOut .. table.concat( outTable, ",\n" )
-	strOut = strOut .. "\n\t],\n"
-	strOut = strOut .. '\t"guilds": [\n'
-
-	outTable = {}
-	for _, st in sorted_pairs( guildList ) do
-		guildLine = string.format('\t\t{"gn":"%s", "rn":"%s"}', EscapeStr(st.guildName), EscapeStr(st.realm) )
-		table.insert( outTable, guildLine )
-	end
-	strOut = strOut .. table.concat( outTable, ",\n" )
-	strOut = strOut .. "\n\t]\n"
-
-
-	strOut = strOut .. "}}"
-	return strOut
-end
-]]
 function sorted_pairs( tableIn, sortFunction )
 	local keys = {}
 	for k in pairs( tableIn ) do table.insert( keys, k ) end
