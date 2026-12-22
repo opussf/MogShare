@@ -3,8 +3,6 @@ google.charts.load("current", {packages:["corechart", "bar", "controls"]});
 var app = angular.module("MogShareApp", ["angularMoment"]);
 app.controller("MogShareController", ["$scope", "$http", "$interval", "moment", function( $scope, $http, $interval, moment ) {
 
-
-
 function iosYearWeek(timestamp) {
 	// ISO 8601 rule that a week belongs to the year containing its Thursday
 	const d = new Date(timestamp * 1000);
@@ -15,8 +13,7 @@ function iosYearWeek(timestamp) {
 	const week = Math.floor((d - Date.UTC(year, 0, 1)) / 604800000) + 1;
 
 	return [year, week];
-}
-
+};
 $scope.drawRatingDistribution = function() {
 	var dataList = Object.entries($scope.bandCounts)
 		.sort(([a], [b]) => a.localeCompare(b));
@@ -179,7 +176,7 @@ $scope.loadData = function() {
 };
 
 // initial load
-$scope.loadData();
+google.charts.setOnLoadCallback($scope.loadData);
 
 var reload = $interval( function() {
 	$scope.loadData();
@@ -187,61 +184,3 @@ var reload = $interval( function() {
 	}, 60000);
 
 }]);
-
-
-/*
-
-
-var MIN_SETS = 12, TOP_N = 8;
-
-// "Twilight Witch's Skirt"  -> "Twilight Witch's"
-// "Brewer's Red Shoulder Cape" -> "Brewer Red"
-// "Iron Chainkini"          -> "Iron Chainkini"
-function themeOf(name) {
-  var parts = name.split(' ');
-  var first = parts[0].split("'")[0];             // strip the possessive from word 1
-  return parts.length < 2 ? first : first + ' ' + parts[1];
-}
-function skip(name) {
-  return name.indexOf('Hidden ') === 0 || name.indexOf('Illusion') === 0;
-}
-
-vm.buildThemes = function () {
-  var byTheme = {};
-
-  vm.sets.forEach(function (s) {
-    if (!s.eloData || s.eloData.comparisons < 7) return;     // step 1
-
-    var seen = {};                                            // step 2: once per set
-    Object.keys(s.itemNames).forEach(function (name) {
-      if (!skip(name)) seen[themeOf(name)] = true;
-    });
-    Object.keys(seen).forEach(function (t) {                  // step 3
-      (byTheme[t] = byTheme[t] || []).push(s.eloData.rating);
-    });
-  });
-
-  var list = Object.keys(byTheme)                             // step 4
-    .filter(function (t) { return byTheme[t].length >= MIN_SETS; })
-    .map(function (t) {
-      var r = byTheme[t];
-      return {
-        name: t.replace("'s", '\u2019s'),
-        n: r.length,
-        avg: r.reduce(function (a, b) { return a + b; }, 0) / r.length
-      };
-    })
-    .sort(function (a, b) { return b.avg - a.avg; });          // highest first
-
-  vm.bestThemes  = list.slice(0, TOP_N);
-  vm.worstThemes = list.slice(-TOP_N).reverse();               // lowest first
-  vm.themeScale  = { min: 1400, max: 1570 };                   // bar range
-};
-
-vm.themePct = function (avg) {
-  var s = vm.themeScale;
-  return Math.max(2, Math.min(100, (avg - s.min) / (s.max - s.min) * 100));
-};
-// call vm.buildThemes() once, after vm.sets is built
-
-*/
