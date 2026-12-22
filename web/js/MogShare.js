@@ -74,8 +74,6 @@ $scope.drawComparisonDist = function() {
 
 	const chart_element = document.getElementById("chart_comparison_dist");
 
-	console.log(chart_element.offsetWidth, chart_element.offsetHeight );
-
 	var options = {
 		height: chart_element.offsetHeight,
 		chartArea: { left: 10, right: 0, top: 0, bottom: 20 },
