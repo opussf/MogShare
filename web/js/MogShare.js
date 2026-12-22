@@ -65,6 +65,28 @@ $scope.drawWeeklyScans = function() {
 	chart.draw(view, options);
 };
 ////////////////
+$scope.drawComparisonDist = function() {
+	var dataList = Object.keys($scope.comparisonDistData)
+		.map( function( c ) { return [c, $scope.comparisonDistData[c]] } );
+	dataList.unshift(["Comparisons", "Count"])
+	var data = google.visualization.arrayToDataTable(dataList);
+	var view = new google.visualization.DataView(data);
+
+	const chart_element = document.getElementById("chart_comparison_dist");
+
+	console.log(chart_element.offsetWidth, chart_element.offsetHeight );
+
+	var options = {
+		height: chart_element.offsetHeight,
+		chartArea: { left: 10, right: 0, top: 0, bottom: 20 },
+		bar: {groupWidth: "90%" },
+		legend: { position: "none" },
+	};
+
+	var chart = new google.visualization.ColumnChart(chart_element);
+	chart.draw(view, options);
+};
+////////////////
 $scope.drawBestThemes = function() {
 	var dataList = $scope.bestThemes.map(theme => [`${theme.name} (${theme.n})`, theme.avgRank]);
 	dataList.unshift(["Theme", "Average Rank"]);
@@ -127,6 +149,7 @@ $scope.loadData = function() {
 			$scope.yearlyScans = {};
 
 			var setsByTheme = {};
+			$scope.comparisonDistData = {};
 
 			angular.forEach( $scope.mogs, function( item, key ) {
 				$scope.votesCast += item.eloData.comparisons;
@@ -148,9 +171,13 @@ $scope.loadData = function() {
 					(setsByTheme[theme] = setsByTheme[theme] || []).push(item.eloData.rating);
 				});
 
+				$scope.comparisonDistData[item.eloData.comparisons] = ($scope.comparisonDistData[item.eloData.comparisons] || 0) + 1;
+
 			});
 			$scope.votesCast /= 2;
 			$scope.meanRating = ratingSum / $scope.setsRated;
+
+			$scope.drawComparisonDist();
 
 			$scope.drawRatingDistribution();
 			$scope.drawWeeklyScans();
