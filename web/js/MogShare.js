@@ -28,6 +28,7 @@ $scope.drawRatingDistribution = function() {
 		height: chart_element.offsetHeight,
 		bar: {groupWidth: "90%"},
 		legend: { position: "none" },
+		chartArea: { top: 10, bottom: 40, },
 	};
 
 	var chart = new google.visualization.ColumnChart(chart_element);
@@ -57,6 +58,7 @@ $scope.drawWeeklyScans = function() {
 		height: chart_element.offsetHeight,
 		bar: {groupWidth: "90%"},
 		legend: { position: "none" },
+		chartArea: { top: 10, bottom: 40,},
 	};
 
 	var chart = new google.visualization.ColumnChart(chart_element);
@@ -76,6 +78,7 @@ $scope.drawBestThemes = function() {
 		height: chart_element.offsetHeight,
 		bar: {groupWidth: "90%"},
 		legend: { position: "none" },
+		chartArea: { left: 150, top: 10, bottom: 40, },
 	};
 
 	var chart = new google.visualization.BarChart(chart_element);
@@ -94,6 +97,7 @@ $scope.drawWorstThemes = function() {
 		height: chart_element.offsetHeight,
 		bar: {groupWidth: "90%"},
 		legend: { position: "none" },
+		chartArea: { left: 150, top: 10, bottom: 40, }
 	};
 
 	var chart = new google.visualization.BarChart(chart_element);
