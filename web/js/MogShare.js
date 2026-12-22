@@ -29,6 +29,7 @@ $scope.drawRatingDistribution = function() {
 	var options = {
 		width: chart_element.offsetWidth,
 		height: chart_element.offsetHeight,
+		bar: {groupWidth: "90%"},
 		legend: { position: "none" },
 	};
 
@@ -57,6 +58,7 @@ $scope.drawWeeklyScans = function() {
 	var options = {
 		width: chart_element.offsetWidth,
 		height: chart_element.offsetHeight,
+		bar: {groupWidth: "90%"},
 		legend: { position: "none" },
 	};
 
@@ -75,6 +77,7 @@ $scope.drawBestThemes = function() {
 	var options = {
 		width: chart_element.offsetWidth,
 		height: chart_element.offsetHeight,
+		bar: {groupWidth: "90%"},
 		legend: { position: "none" },
 	};
 
@@ -92,6 +95,7 @@ $scope.drawWorstThemes = function() {
 	var options = {
 		width: chart_element.offsetWidth,
 		height: chart_element.offsetHeight,
+		bar: {groupWidth: "90%"},
 		legend: { position: "none" },
 	};
 
