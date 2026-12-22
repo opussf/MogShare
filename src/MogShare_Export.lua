@@ -45,7 +45,7 @@ function processData()
 		if not mogStruct.archived then
 			rating = mogStruct.eloData.rating
 			-- setData[#setData+1] = rating
-			for itemName, _ in pairs( mogStruct.itemNames ) do
+			for itemName, _ in pairs( mogStruct.itemNames or {} ) do
 				itemData[itemName] = itemData[itemName] or {}
 				itemData[itemName].numSets = itemData[itemName].numSets and itemData[itemName].numSets + 1 or 1
 				itemData[itemName].ratingSum = itemData[itemName].ratingSum and itemData[itemName].ratingSum + rating or rating
