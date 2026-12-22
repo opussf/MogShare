@@ -67,8 +67,8 @@ $scope.drawWeeklyScans = function() {
 ////////////////
 $scope.drawComparisonDist = function() {
 	var dataList = Object.keys($scope.comparisonDistData)
-		.map( function( c ) { return [c, $scope.comparisonDistData[c]] } );
-	dataList.unshift(["Comparisons", "Count"])
+		.map( function( c ) { return [c, $scope.comparisonDistData[c]]; } );
+	dataList.unshift(["Comparisons", "Count"]);
 	var data = google.visualization.arrayToDataTable(dataList);
 	var view = new google.visualization.DataView(data);
 
