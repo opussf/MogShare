@@ -66,22 +66,26 @@ $scope.drawWeeklyScans = function() {
 };
 ////////////////
 $scope.drawComparisonDist = function() {
-	var dataList = Object.keys($scope.comparisonDistData)
-		.map( function( c ) { return [c, $scope.comparisonDistData[c]]; } );
-	dataList.unshift(["Comparisons", "Count"]);
+	var dataList = [["Comparisons"],["Comparisons"]];
+	Object.entries($scope.comparisonDistData).forEach( function( item ) {
+		dataList[0].push(item[0]);
+		dataList[1].push(item[1]);
+	});
+
 	var data = google.visualization.arrayToDataTable(dataList);
 	var view = new google.visualization.DataView(data);
 
 	const chart_element = document.getElementById("chart_comparison_dist");
 
 	var options = {
+		isStacked: "percent",
 		height: chart_element.offsetHeight,
-		chartArea: { left: 10, right: 0, top: 0, bottom: 20 },
+		chartArea: { left: 10, right: 0, top: 30, bottom: 20 },
 		bar: {groupWidth: "90%" },
-		// legend: { position: "none" },
+		legend: {position: 'top', maxLines: 3},
 	};
 
-	var chart = new google.visualization.PieChart(chart_element);
+	var chart = new google.visualization.BarChart(chart_element);
 	chart.draw(view, options);
 };
 ////////////////
