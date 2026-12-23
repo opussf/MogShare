@@ -78,10 +78,10 @@ $scope.drawComparisonDist = function() {
 		height: chart_element.offsetHeight,
 		chartArea: { left: 10, right: 0, top: 0, bottom: 20 },
 		bar: {groupWidth: "90%" },
-		legend: { position: "none" },
+		// legend: { position: "none" },
 	};
 
-	var chart = new google.visualization.ColumnChart(chart_element);
+	var chart = new google.visualization.PieChart(chart_element);
 	chart.draw(view, options);
 };
 ////////////////
