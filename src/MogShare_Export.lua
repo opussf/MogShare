@@ -86,15 +86,15 @@ function ExportJSON()
 				mogClassList = {}
 				if mogStruct.classList then mogStruct.classList[1] = nil end
 				for className, _ in sorted_pairs( mogStruct.classList or {} ) do
-					mogClassList[#mogClassList+1] = "\t\t\""..className.."\""
+					mogClassList[#mogClassList+1] = "\""..className.."\""
 				end
-				mogStructOut[#mogStructOut+1] = "\t\"classList\": [\n" .. table.concat( mogClassList, ",\n" ) .. "]"
+				mogStructOut[#mogStructOut+1] = "\t\"classList\": [" .. table.concat( mogClassList, ", " ) .. "]"
 
 				mogPlayerList = {}
 				for playerInfo, _ in sorted_pairs( mogStruct.playerList or {} ) do
-					mogPlayerList[#mogPlayerList+1] = "\t\t\""..playerInfo.."\""
+					mogPlayerList[#mogPlayerList+1] = "\""..playerInfo.."\""
 				end
-				mogStructOut[#mogStructOut+1] = "\t\"playerList\": [\n"..table.concat( mogPlayerList, ",\n" ).."]"
+				mogStructOut[#mogStructOut+1] = "\t\"playerList\": ["..table.concat( mogPlayerList, ", " ).."]"
 
 				mogELOData = {}
 				for key, val in sorted_pairs( mogStruct.eloData or {} ) do
@@ -104,9 +104,9 @@ function ExportJSON()
 
 				mogItemList = {}
 				for itemName, _ in sorted_pairs( mogStruct.itemNames or {} ) do
-					mogItemList[#mogItemList+1] = "\t\t\""..escapeString(itemName).."\""
+					mogItemList[#mogItemList+1] = "\""..escapeString(itemName).."\""
 				end
-				mogStructOut[#mogStructOut+1] = "\t\"itemNames\": [\n"..table.concat( mogItemList, ",\n" ).."]"
+				mogStructOut[#mogStructOut+1] = "\t\"itemNames\": ["..table.concat( mogItemList, ", " ).."]"
 
 				mogsOut[#mogsOut+1] = string.format("\"%s\": {\n%s}", escapeString(setID), table.concat( mogStructOut, ",\n" ) )
 
