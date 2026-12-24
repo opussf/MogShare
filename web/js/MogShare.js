@@ -1,4 +1,4 @@
-google.charts.load("current", {packages:["corechart", "bar", "controls"]});
+google.charts.load("current", {packages:["corechart", "bar", "controls", "gauge"]});
 
 var app = angular.module("MogShareApp", ["angularMoment"]);
 app.controller("MogShareController", ["$scope", "$http", "$interval", "moment", function( $scope, $http, $interval, moment ) {
@@ -88,6 +88,39 @@ $scope.drawComparisonDist = function() {
 	var chart = new google.visualization.BarChart(chart_element);
 	chart.draw(view, options);
 };
+/////////
+function getProvisionalThreshold() { // this is an ELO function
+	if ($scope.setCount === 1) { return 1; }
+
+	var threshold = Math.ceil(2 * Math.log($scope.setCount, 2));
+
+	return Math.max(3, Math.min(threshold, 15));  // between 3 and 15
+};
+$scope.drawVotes = function() {
+	// for gauge, need [['Label', 'Value'],['Votes', 5]]
+	var dataList = [['Label', 'Value'], ['Votes', $scope.votesCast]];
+
+	var data = google.visualization.arrayToDataTable(dataList);
+	var view = new google.visualization.DataView(data);
+
+	const chart_element = document.getElementById("chart_votes");
+
+	var threshold = getProvisionalThreshold();
+	var desiredVotes = (threshold * $scope.setCount) / 2;
+	var graphMax = Math.max( (Math.floor(desiredVotes / 1000) * 1000) * 1.25, $scope.votesCast );
+	var yellowThreshold = desiredVotes - $scope.setCount;
+
+	var options = {
+		minorTicks: 5,
+		min: 0, max: graphMax,
+		redFrom: 0, redTo: yellowThreshold,
+		yellowFrom: yellowThreshold, yellowTo: desiredVotes,
+		greenFrom: desiredVotes, greenTo: graphMax,
+	};
+
+	var chart = new google.visualization.Gauge(chart_element);
+	chart.draw(view, options);
+};
 ////////////////
 $scope.drawBestThemes = function() {
 	var dataList = $scope.bestThemes.map(theme => [`${theme.name} (${theme.n})`, theme.avgRank]);
@@ -153,7 +186,10 @@ $scope.loadData = function() {
 			var setsByTheme = {};
 			$scope.comparisonDistData = {};
 
+			$scope.setCount = 0;
+
 			angular.forEach( $scope.mogs, function( item, key ) {
+				$scope.setCount += 1;
 				$scope.votesCast += item.eloData.comparisons;
 				ratingSum += item.eloData.rating;
 				var band = Math.floor(item.eloData.rating / BAND) * BAND;
@@ -205,6 +241,7 @@ $scope.loadData = function() {
 			$scope.drawBestThemes();
 			$scope.drawWorstThemes();
 
+			$scope.drawVotes();
 		});
 };
 
