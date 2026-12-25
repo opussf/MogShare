@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+	<meta charset="UTF-8"/>
+	<title>MogShare</title>
+	<link rel="stylesheet" href="/css/bootstrap.css" type="text/css"/>
+	<link rel="stylesheet" href="MogShare.css" type="text/css"/>
+	<link rel="stylesheet" href="/font-awesome/css/font-awesome.min.css" type="text/css"/>
+	<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+	<script src="/js/bootstrap.min.js"></script>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<script src="/js/angular.min.js"></script>
+	<script src="/js/moment.js"></script>
+	<script src="/js/angular-moment.min.js"></script>
+	<script src="MogShare.js"></script>
+</head>
+<body>
+	<div class="container-fluid">
+		<div class="main" id="MogShareApp" ng-app="MogShareApp" ng-controller="MogShareController">
+			<div class="row MogShare-title">
+				<div class="col-sm-3 col-sm-offset-3">
+					<span>MogShare -- V@VERSION@</span>
+				</div>
+				<div class="col-sm-3">
+					<small class="text-muted text-uppercase">Data modified {{ dataLastModified | amCalendar}}</small>
+					<br/>
+					<small class="text-muted text-uppercase">Data loaded {{ dataLoadedAt | amCalendar}}</small>
+				</div>
+			</div> <!-- row -->
+
+			<div class="row MogShare-insights">
+				<div class="col-xs-6 col-sm-3">
+					<div class="panel panel-default">
+						<div class="panel-body text-center">
+							<h3 style="margin-top:0">{{ setsRated | number:0 }}</h3>
+							<small class="text-muted text-uppercase">Sets rated</small>
+						</div>
+					</div>
+					<div class="panel panel-default">
+						<div class="panel-body text-center">
+							<h3 style="margin-top:0">{{ meanRating | number:0 }}</h3>
+							<small class="text-muted text-uppercase">Mean Rating</small>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-6 col-sm-3">
+					<div class="panel panel-default">
+						<div class="panel-body text-center">
+							<div class="MogShare-chart" id="chart_votes"></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-6 col-sm-6">
+					<div class="panel panel-default">
+						<div class="panel-body text-center">
+							<div class="" id="chart_comparison_dist"></div>
+						</div>
+					</div>
+				</div>
+
+			</div> <!-- row -->
+			<div class="row MogShare-insights">
+				<div class="col-xs-6 col-sm-6">
+					<div class="panel panel-default">
+						<div class="panel-heading"><strong>Rating distribution</strong></div>
+						<div class="panel-body">
+							<p class="text-muted small">Number of sets in each 50-point band.</p>
+							<div class="MogShare-chart" id="chart_dist"></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-6 col-sm-6">
+					<div class="panel panel-default">
+						<div class="panel-heading"><strong>Sets scanned each week</strong></div>
+						<div class="panel-body">
+							<p class="text-muted small">Sets scanned each week, by ISO week.</p>
+							<div class="MogShare-chart" id="chart_weekscans"></div>
+						</div>
+					</div>
+				</div>
+			</div> <!-- row -->
+			<div class="row MogShare-insights">
+				<div class="col-xs-6 col-sm-6">
+					<div class="panel panel-default">
+						<div class="panel-heading"><string>Highest rated themes</string></div>
+						<div class="panel-body">
+							<p class="text-muted small">Item families in 12 or more sets.</p>
+							<div class="MogShare-chart" id="chart_highest_rated_themes"></div>
+						</div>
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-6">
+					<div class="panel panel-default">
+						<div class="panel-heading"><strong>Lowest rated themes</strong></div>
+						<div class="panel-body">
+							<p class="text-muted small">Item families in 12 or more sets.</p>
+							<div class="MogShare-chart" id="chart_lowest_rated_themes"></div>
+						</div>
+					</div>
+				</div>
+			</div> <!-- row -->
+		</div>
+	</div>
+</body>
+</html>
