@@ -427,10 +427,61 @@ function MS.UI_ShowList()
 	end
 end
 function MS.RemoveTroubleRE(textIn)
-	percentCount = #textIn:match("%%")
-	print(textIn, percentCount )
+	local function set_end(s, i)
+		local j = i + 1
+		if s:sub(j, j) == "^" then j = j + 1 end
+		repeat
+			if j > #s then return nil end
+			local c = s:sub(j, j)
+			j = j + 1
+			if c == "%" and j <= #s then j = j + 1 end
+		until s:sub(j, j) == "]"
+		return j
+	end
+	local out, open = {}, {}
+	local i = 1
+	while i <= #textIn do
+		local c, nxt = textIn:sub(i, i), textIn:sub(i+1, i+1)
+		local tok, len = c, 1
+		if c == "%" then
+			local j = nxt == "f" and textIn:sub(i+2, i+2) == "[" and set_end(textIn, i+2)
 
-	return textIn
+			if j then  -- %f[set]
+				len = j - i + 1
+			elseif nxt == "b" and i+3 <= #s then  -- %bxy
+				len = 4
+			elseif nxt:match("^[acdglpsuwxACDGLPSUWX1-9%p]") then
+				len = 2
+			end
+			tok = len > 1 and textIn:sub(i, i + len - 1) or "%%"
+		elseif c == "[" then
+			local j = set_end(textIn, i)
+			if j then tok, len = textIn:sub(i, j), j - i + 1 else tok = "%[" end
+		elseif c == "(" then
+			open[#open+1] = #out + 1
+		elseif c == ")" then
+			if #open > 0 then open[#open] = nil else tok = "%)" end
+		end
+		out[#out+1] = tok
+		i = i + len
+	end
+
+	-- escape any "(" that never got closed
+	for _, k in ipairs(open) do out[k] = "%(" end
+
+	-- %1-%9 is only legal after that capture has closed
+	local count, stack, closed = 0, {}, {}
+	for k, tok in ipairs(out) do
+		if tok == "(" then
+			count = count + 1
+			stack[#stack+1] = count
+		elseif tok == ")" then
+			closed[table.remove(stack)] = true
+		elseif tok:match("^%%[1-9]$") and not closed[tonumber(tok:sub(2))] then
+			out[k] = "%"..tok
+		end
+	end
+	return table.concat( out )
 end
 function MS.UISearchTextChanged(self, userInput)
 	-- userInput is boolean, if the user set the input.

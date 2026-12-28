@@ -231,11 +231,66 @@ function test.test_Set_mixin_OnRowClick()
 end
 
 -- Filter RE Fix
+function test.test_RE_percent_normal()
+	assertEquals("d%-a", MS.RemoveTroubleRE("d%-a"))
+end
+function test.test_RE_percent_normal_2()
+	assertEquals("50%% off", MS.RemoveTroubleRE("50% off"))
+end
 function test.test_RE_percent_odd_1()
 	assertEquals("%%", MS.RemoveTroubleRE("%"))
 end
 function test.test_RE_percent_even_1()
 	assertEquals("%%", MS.RemoveTroubleRE("%%"))
 end
+function test.test_RE_percent_odd_2()
+	assertEquals("%%%%", MS.RemoveTroubleRE("%%%"))
+end
+function test.test_RE_openSquare_normal()
+	assertEquals("[gold]", MS.RemoveTroubleRE("[gold]"))
+end
+function test.test_RE_openSquare_odd_1()
+	assertEquals("%[loop", MS.RemoveTroubleRE("[loop"))
+end
+function test.test_RE_openSquare_odd_1_end()
+	assertEquals("loop%[", MS.RemoveTroubleRE("loop["))
+end
+function test.test_RE_openSquare_even_1()
+	assertEquals("%[%[loop", MS.RemoveTroubleRE("[[loop"))
+end
+function test.test_RE_openMatch_1()
+	assertEquals("%(abc", MS.RemoveTroubleRE("(abc"))
+end
+function test.test_RE_fset()
+	assertEquals("%f[abc]", MS.RemoveTroubleRE("%f[abc]"))
+end
+function test.test_RE_openMatch_2()
+	assertEquals("%((a)", MS.RemoveTroubleRE("((a)"))
+end
+function test.test_RE_capture_reference_before_capture()
+	assertEquals("%%1(a)", MS.RemoveTroubleRE("%1(a)"))
+end
+
+
+--[[
+()	()	position capture
+[(]	[(]	( inside a set
+([)]	%([)]	) inside a set doesn't close
+%(a)	%(a%)	escaped (
+(a)%1	(a)%1	valid backreference
+%1(a)	%%1(a)	reference before capture
+(a%1)	(a%%1)	reference to an open capture
+(a)%2	(a)%%2	no such capture
+((a)%1)	((a)%%1)	capture 1 still open
+((a)%2)	((a)%2)	capture 2 already closed
+]]
+
+--[[50% off	50%% off
+a[bc	a%[bc
+(abc	%(abc
+abc)	abc%)
+((a)
+]]
+
 
 test.run()
