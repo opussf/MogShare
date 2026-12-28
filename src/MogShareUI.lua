@@ -222,7 +222,6 @@ function MS.UIMouseWheel( delta )
 		MogShareDisplayFrame_MogListVSlider:GetValue() - delta
 	)
 end
-
 function MS.UIUpdate()
 	MS.UI_ShowList()
 end
@@ -238,7 +237,27 @@ function MS.UIOnHide( mogframe )
 	MS.gameOn = nil
 	MS.gameItems = nil
 end
+function MS.SearchBoxTooltip(self)
+	GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+	GameTooltip:ClearLines()
+	GameTooltip:AddLine(MS.L["Search"], 1, 1, 1)
 
+	if self:IsEnabled() then
+		GameTooltip:AddLine(MS.L["Matches item names, players, classes, mog names, and scan dates."], 0.8, 0.8, 0.8, true)
+		GameTooltip:AddLine(" ")
+		GameTooltip:AddLine(MS.L["Dates:"], 1, 0.82, 0)
+		GameTooltip:AddLine(MS.L["Matches against: MonthYear"])
+		GameTooltip:AddLine(" ")
+		GameTooltip:AddLine(MS.L["Number filters:"], 1, 0.82, 0)
+		GameTooltip:AddLine(string.format("%s  %s  %s", MS.L["wins>5"], MS.L["losses=0"], MS.L["rating<1500"]), 0.8, 0.8, 0.8, true)
+		GameTooltip:AddLine(" ")
+		GameTooltip:AddLine(MS.L["Accepts RE:"], 1, 0.82, 0)
+		GameTooltip:AddLine(MS.L["Use % to escape RE characters like \"-\""], 0.8, 0.8, 0.8, true)
+	else
+		GameTooltip:AddLine(MS.L["Search is disabled during Mog War."], 1, 0.5, 0.5, true)
+	end
+	GameTooltip:Show()
+end
 ----
 function MS.UI_BuildDropDowns()
 	MS.SortDropDownBuild( MogShareDisplayFrame_SortDropDownMenu )

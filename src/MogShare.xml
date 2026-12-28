@@ -128,6 +128,8 @@
 				<Scripts>
 					<OnTextChanged>MS.UISearchTextChanged(self, userInput)</OnTextChanged>
 					<OnEscapePressed>self:ClearFocus(); self:SetText("")</OnEscapePressed>
+					<OnEnter>MS.SearchBoxTooltip(self)</OnEnter>
+					<OnLeave>GameTooltip:Hide()</OnLeave>
 				</Scripts>
 			</EditBox>
 			<Frame name="$parent_MogList" parentKey="MogList">
