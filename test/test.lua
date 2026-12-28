@@ -230,4 +230,12 @@ function test.test_Set_mixin_OnRowClick()
 	-- MS.Set_mixin:OnRowClick()
 end
 
+-- Filter RE Fix
+function test.test_RE_percent_odd_1()
+	assertEquals("%%", MS.RemoveTroubleRE("%"))
+end
+function test.test_RE_percent_even_1()
+	assertEquals("%%", MS.RemoveTroubleRE("%%"))
+end
+
 test.run()

@@ -426,6 +426,12 @@ function MS.UI_ShowList()
 		count = count + 1
 	end
 end
+function MS.RemoveTroubleRE(textIn)
+	percentCount = #textIn:match("%%")
+	print(textIn, percentCount )
+
+	return textIn
+end
 function MS.UISearchTextChanged(self, userInput)
 	-- userInput is boolean, if the user set the input.
 	if self:GetText() == "" then
@@ -435,7 +441,7 @@ function MS.UISearchTextChanged(self, userInput)
 		self.Instructions:Hide()
 	end
 
-	MS.searchFilter = self:GetText():lower()
+	MS.searchFilter = MS.RemoveTroubleRE( self:GetText():lower() )
 	C_Timer.After(0.5, function()
 		MS.sortedItems = nil
 		MS.UIUpdate()
