@@ -236,7 +236,7 @@ $scope.loadData = function() {
 				$scope.comparisonDistData[item.eloData.comparisons] = ($scope.comparisonDistData[item.eloData.comparisons] || 0) + 1;
 
 				item.playerList.forEach( function( name ) {
-					var realm = name.split('-')[1];
+					var realm = name.split('-')[1].replace(" ", '');
 					(setsByRealm[realm] = setsByRealm[realm] || []).push(item.eloData.rating);
 				});
 
