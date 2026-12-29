@@ -285,8 +285,8 @@ $scope.loadData = function() {
 				})
 				.sort(function(a, b) { return b.avgRank - a.avgRank; });
 
-			$scope.setsByRealm = realmList.slice( 0, TOP_N );
-			$scope.setsByRealm.push(...realmList.splice(-TOP_N));
+			$scope.setsByRealm = realmList.slice( 0, TOP_N/2 );
+			$scope.setsByRealm.push(...realmList.splice(-TOP_N/2));
 
 			$scope.drawSetsByRealm();
 
