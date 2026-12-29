@@ -160,6 +160,29 @@ $scope.drawWorstThemes = function() {
 	var chart = new google.visualization.BarChart(chart_element);
 	chart.draw(view, options);
 };
+//
+$scope.drawSetsByRealm = function() {
+	var dataList = $scope.setsByRealm.map(realm => [`${realm.name} (${realm.n})`, realm.avgRank]);
+	dataList.unshift(["Realm", "Average Rank"]);
+	var data = google.visualization.arrayToDataTable(dataList);
+	var view = new google.visualization.DataView(data);
+
+	console.log(dataList);
+
+	const chart_element = document.getElementById("chart_highest_by_realm");
+
+	var options = {
+		width: chart_element.offsetWidth,
+		height: chart_element.offsetHeight,
+		bar: {groupWidth: "90%"},
+		legend: { position: "none" },
+		chartArea: { left: 150, top: 10, bottom: 40, }
+	};
+
+	var chart = new google.visualization.BarChart(chart_element);
+	chart.draw(view, options);
+
+};
 function themeOf(name) {
 	var parts = name.split(' ');
 	return parts.length < 2 ? parts[0] : parts[0] + ' ' + parts[1];
@@ -187,6 +210,7 @@ $scope.loadData = function() {
 			$scope.comparisonDistData = {};
 
 			$scope.setCount = 0;
+			var setsByRealm = {};
 
 			angular.forEach( $scope.mogs, function( item, key ) {
 				$scope.setCount += 1;
@@ -211,7 +235,13 @@ $scope.loadData = function() {
 
 				$scope.comparisonDistData[item.eloData.comparisons] = ($scope.comparisonDistData[item.eloData.comparisons] || 0) + 1;
 
+				item.playerList.forEach( function( name ) {
+					var realm = name.split('-')[1];
+					(setsByRealm[realm] = setsByRealm[realm] || []).push(item.eloData.rating);
+				});
+
 			});
+
 			$scope.votesCast /= 2;
 			$scope.meanRating = ratingSum / $scope.setsRated;
 
@@ -229,7 +259,7 @@ $scope.loadData = function() {
 					return {
 						name: theme.replace("'s", '\u2019s'),
 						n: rankList.length,
-						avgRank: rankList.reduce(function( a, b  ) { return a + b; }, 0) / rankList.length
+						avgRank: rankList.reduce(function( a, b ) { return a + b; }, 0) / rankList.length
 					};
 				})
 				.sort(function( a, b ) { return b.avgRank - a.avgRank; });  // highest first
@@ -242,6 +272,24 @@ $scope.loadData = function() {
 			$scope.drawWorstThemes();
 
 			$scope.drawVotes();
+
+			var realmList = Object.keys(setsByRealm)
+				.filter(function(realm) { return setsByRealm[realm].length >= MIN_SETS; })
+				.map(function( realm ) {
+					var rankList = setsByRealm[realm];
+					return {
+						name: realm.replace("'", '\u2019'),
+						n: rankList.length,
+						avgRank: rankList.reduce(function( a, b ) { return a + b; }, 0) / rankList.length
+					};
+				})
+				.sort(function(a, b) { return b.avgRank - a.avgRank; });
+
+			$scope.setsByRealm = realmList.slice( 0, TOP_N/2 );
+			$scope.setsByRealm.push(...realmList.splice(-TOP_N/2));
+
+			$scope.drawSetsByRealm();
+
 		});
 };
 
