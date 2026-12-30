@@ -167,8 +167,6 @@ $scope.drawSetsByRealm = function() {
 	var data = google.visualization.arrayToDataTable(dataList);
 	var view = new google.visualization.DataView(data);
 
-	console.log(dataList);
-
 	const chart_element = document.getElementById("chart_highest_by_realm");
 
 	var options = {
