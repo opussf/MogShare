@@ -214,7 +214,7 @@ $scope.loadData = function() {
 				$scope.setCount += 1;
 				$scope.votesCast += item.eloData.comparisons;
 				ratingSum += item.eloData.rating;
-				var band = Math.floor(item.eloData.rating / BAND) * BAND;
+				var band = Math.floor((item.eloData.rating + (BAND / 2))  / BAND) * BAND;
 				$scope.bandCounts[band] = ($scope.bandCounts[band] || 0) + 1;
 
 				var [year, week]= iosYearWeek(item.lastScan);
