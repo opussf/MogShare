@@ -183,7 +183,7 @@ $scope.drawSetsByRealm = function() {
 };
 function themeOf(name) {
 	var parts = name.split(' ');
-	return parts.length < 2 ? parts[0] : parts[0] + ' ' + parts[1];
+	return (parts.length < 2 || parts[0].slice(-2) === "'s") ? parts[0] : parts[0] + ' ' + parts[1];
 }
 function skip(name) {
 	return name.indexOf('Hidden ') === 0 || name.indexOf('Illusion') === 0;
