@@ -167,8 +167,6 @@ $scope.drawSetsByRealm = function() {
 	var data = google.visualization.arrayToDataTable(dataList);
 	var view = new google.visualization.DataView(data);
 
-	console.log(dataList);
-
 	const chart_element = document.getElementById("chart_highest_by_realm");
 
 	var options = {
@@ -185,7 +183,7 @@ $scope.drawSetsByRealm = function() {
 };
 function themeOf(name) {
 	var parts = name.split(' ');
-	return parts.length < 2 ? parts[0] : parts[0] + ' ' + parts[1];
+	return (parts.length < 2 || parts[0].slice(-2) === "'s") ? parts[0] : parts[0] + ' ' + parts[1];
 }
 function skip(name) {
 	return name.indexOf('Hidden ') === 0 || name.indexOf('Illusion') === 0;
@@ -216,7 +214,7 @@ $scope.loadData = function() {
 				$scope.setCount += 1;
 				$scope.votesCast += item.eloData.comparisons;
 				ratingSum += item.eloData.rating;
-				var band = Math.floor(item.eloData.rating / BAND) * BAND;
+				var band = Math.floor((item.eloData.rating + (BAND / 2))  / BAND) * BAND;
 				$scope.bandCounts[band] = ($scope.bandCounts[band] || 0) + 1;
 
 				var [year, week]= iosYearWeek(item.lastScan);
